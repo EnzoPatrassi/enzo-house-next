@@ -1,69 +1,42 @@
-import Image from "next/image";
+import Link from 'next/link';
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.js
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="flex flex-col w-full items-center">
+      {/* HERO SECTION (Viñeta Principal) */}
+      <header className="max-w-4xl mx-auto mt-12 mb-16 px-4 w-full">
+          <div className="comic-panel bg-white text-center py-16 px-6 relative overflow-hidden">
+              <h2 className="comic-font text-5xl md:text-7xl mb-6 text-azul mt-6">
+                  Tu nueva tecnología<br/>en un solo universo
+              </h2>
+              <p className="text-xl font-black text-azul/80 mb-10">Equipos de alta gama. Precios heroicos.</p>
+              
+              <Link href="/productos" className="inline-block bg-turquesa text-white comic-btn text-2xl px-10 py-4 hover:bg-[#1CA8A8]">
+                  Entrar al Catálogo
+              </Link>
+          </div>
+      </header>
+
+      {/* BENEFICIOS (Paneles secundarios actualizados) */}
+      <section className="max-w-6xl mx-auto px-4 py-8 mb-16 w-full">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <div className="comic-panel p-8 text-center">
+                  <i className="fa-solid fa-headphones text-4xl text-turquesa mb-4 drop-shadow-[2px_2px_0px_#202B65]"></i>
+                  <h3 className="comic-font text-3xl mb-2 text-azul">Asesoramiento</h3>
+                  <p className="font-bold text-azul/70 text-sm">Te ayudamos a elegir el equipo perfecto según tus necesidades y presupuesto.</p>
+              </div>
+              <div className="comic-panel p-8 text-center">
+                  <i className="fa-solid fa-clock text-4xl text-rosa mb-4 drop-shadow-[2px_2px_0px_#202B65]"></i>
+                  <h3 className="comic-font text-3xl mb-2 text-azul">Entrega en 48hs</h3>
+                  <p className="font-bold text-azul/70 text-sm">Trabajamos bajo pedido. Asegurás tu producto y en 48hs hábiles está listo para retirar.</p>
+              </div>
+              <div className="comic-panel p-8 text-center">
+                  <i className="fa-solid fa-shield-halved text-4xl text-coral mb-4 drop-shadow-[2px_2px_0px_#202B65]"></i>
+                  <h3 className="comic-font text-3xl mb-2 text-azul">Compra Segura</h3>
+                  <p className="font-bold text-azul/70 text-sm">Aboná por transferencia de forma segura y disfrutá de 24hs de gracia para arrepentirte.</p>
+              </div>
+          </div>
+      </section>
     </div>
   );
 }
