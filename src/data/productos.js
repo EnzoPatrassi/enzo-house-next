@@ -68,16 +68,9 @@ export const listaProductos = [
   { nombre: "Smart Watch SU Plateado", precio: "30.300", imagen: "SMART WATCH MODS-774 – SU 30 – ST – PLATEADO.jpg", estado: "Nuevo", categoria: "smartwatchs", caracteristicas: ["Batería: 200mAh"] },
   { nombre: "Smart Watch SU Rosa", precio: "30.300", imagen: "SMART WATCH MODS-774 – SU 30 – ST – ROSA.jpg", estado: "Nuevo", categoria: "smartwatchs", caracteristicas: ["Batería: 200mAh"] },
 
-  // --- ADAPTADORES (Sin características) ---
-  { nombre: "Cable Adaptador Lightning (M) a 3.5 (H)", precio: "6.500", imagen: "CABLE ADAPTADOR IPHONE LIGHTNING (M) A PLUG 3.5 (H).jpg", estado: "Nuevo", categoria: "adaptadores" },
-  { nombre: "Cable Adaptador Tipo C (M) a 3.5 (H)", precio: "6.400", imagen: "CABLE ADAPTADOR TIPO C (M) A PLUG 3.5 (H).jpg", estado: "Nuevo", categoria: "adaptadores" },
-  { nombre: "Adaptador HDMI a 2 HDMI", precio: "6.700", imagen: "ADAPTADOR HDMI A 2 HDMI.jpg", estado: "Nuevo", categoria: "adaptadores" },
-  { nombre: "Adaptador MICROSD a USB", precio: "4.300", imagen: "ADAPTADOR MICROSD A USB.jpg", estado: "Nuevo", categoria: "adaptadores" },
-
   // --- Informática ---
   { nombre: "Combo Inalámbrico Recargable (Teclado + Mouse) Xaea Blanco", precio: "43.600", imagen: "COMBO INALAMBRICO RECARGABLE W+BT MODX-064 – XAEA – BLANCO.jpg", estado: "Nuevo", categoria: "informatica", caracteristicas: ["Batería: 400mAh"] },
   { nombre: "Combo Inalámbrico Recargable (Teclado + Mouse) Xaea Gris", precio: "43.600", imagen: "COMBO INALAMBRICO RECARGABLE W+BT MODX-064 – XAEA – GRIS.jpg", estado: "Nuevo", categoria: "informatica", caracteristicas: ["Batería: 400mAh"] },
   { nombre: "Pendrive 64GB", precio: "25.500", imagen: "PENDRIVE MODS-980 64GB – STOCK – NEGRO.jpg", estado: "Nuevo", categoria: "informatica" },
   { nombre: "Pendrive 128GB", precio: "40.100", imagen: "PENDRIVE MODS-981 128GB – STOCK – NEGRO.jpg", estado: "Nuevo", categoria: "informatica" },
-  { nombre: "Adaptador Hub de 4 puertos con boca cable USB", precio: "9.100", imagen: "HUB DE PUERTOS 4 BOCAS CABLE USB MODX-0011 – VARIOS – PLATEADO.jpg", estado: "Nuevo", categoria: "informatica" },
 ];

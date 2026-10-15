@@ -41,7 +41,6 @@
 body {
   background-color: var(--color-crema);
   color: var(--color-azul);
-  /* Trama original restaurada */
   background-image: radial-gradient(circle, rgba(32, 43, 101, 0.1) 2px, transparent 2.5px);
   background-size: 20px 20px;
   overflow-x: hidden;
