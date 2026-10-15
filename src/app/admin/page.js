@@ -19,6 +19,10 @@ export default function AdminPanel() {
   const [mostrarForm, setMostrarForm] = useState(false);
   const [subiendo, setSubiendo] = useState(false);
   const [nuevoProd, setNuevoProd] = useState({ nombre: "", precio: "", categoria: "auriculares" });
+  const [bateria, setBateria] = useState("");
+  const [potencia, setPotencia] = useState("");
+  const [estuche, setEstuche] = useState("");
+  const [auric, setAuric] = useState("");
   const [archivoImg, setArchivoImg] = useState(null);
   const [editandoId, setEditandoId] = useState(null);
   const [editDatos, setEditDatos] = useState({ nombre: "", precio: "" });
@@ -102,13 +106,29 @@ export default function AdminPanel() {
     
     try {
       const imagenTextoBase64 = await comprimirYConvertirABase64(archivoImg);
+      
+      // Creamos las características dinámicas según la categoría
+      const caracteristicasFinales = [
+        bateria ? `Batería: ${bateria}` : null,
+        potencia ? `Potencia: ${potencia}` : null,
+        estuche ? `Estuche: ${estuche}` : null,
+        auric ? `Auric: ${auric}` : null,
+      ].filter(Boolean);
+
       await addDoc(collection(db, "productos"), {
-        nombre: nuevoProd.nombre, precio: nuevoProd.precio, categoria: nuevoProd.categoria,
-        imagen: imagenTextoBase64, estado: "Nuevo",
+        nombre: nuevoProd.nombre, 
+        precio: nuevoProd.precio, 
+        categoria: nuevoProd.categoria,
+        imagen: imagenTextoBase64, 
+        estado: "Nuevo",
+        caracteristicas: caracteristicasFinales,
       });
       
       toast.success("¡Producto agregado!", { id: "cargaProducto" }); 
-      setMostrarForm(false); setNuevoProd({ nombre: "", precio: "", categoria: "auriculares" }); setArchivoImg(null);
+      setMostrarForm(false); 
+      setNuevoProd({ nombre: "", precio: "", categoria: "auriculares" }); 
+      setBateria(""); setPotencia(""); setEstuche(""); setAuric("");
+      setArchivoImg(null);
       cargarProductos();
     } catch (error) {
       toast.error("Error al subir el producto.", { id: "cargaProducto" });
@@ -294,7 +314,15 @@ export default function AdminPanel() {
                       </div>
                       <div>
                         <label className="block font-black text-azul">Categoría</label>
-                        <select value={nuevoProd.categoria} onChange={(e) => setNuevoProd({...nuevoProd, categoria: e.target.value})} className="w-full border-3 border-azul p-2 outline-none focus:bg-white cursor-pointer">
+                        <select 
+                          value={nuevoProd.categoria} 
+                          onChange={(e) => {
+                            setNuevoProd({...nuevoProd, categoria: e.target.value});
+                            // Limpiamos los campos al cambiar de categoría
+                            setBateria(""); setPotencia(""); setEstuche(""); setAuric("");
+                          }} 
+                          className="w-full border-3 border-azul p-2 outline-none focus:bg-white cursor-pointer"
+                        >
                           <option value="auriculares">Auriculares</option>
                           <option value="manoslibres">Manos Libres</option>
                           <option value="parlantes">Parlantes</option>
@@ -306,6 +334,52 @@ export default function AdminPanel() {
                         <label className="block font-black text-azul">Foto del Producto</label>
                         <input type="file" accept="image/*" required onChange={(e) => setArchivoImg(e.target.files[0])} className="w-full font-bold text-azul bg-white border-3 border-azul p-1" />
                       </div>
+
+                      {/* CAMPOS CONDICIONALES SEGÚN LA CATEGORÍA */}
+
+                      {/* Auriculares: Solo Batería */}
+                      {nuevoProd.categoria === "auriculares" && (
+                        <div className="md:col-span-2">
+                          <label className="block font-black text-azul">Duración de Batería</label>
+                          <input type="text" placeholder="Ej: 24hs continuas" value={bateria} onChange={(e) => setBateria(e.target.value)} className="w-full border-3 border-azul p-2 outline-none focus:bg-white" />
+                        </div>
+                      )}
+
+                      {/* Parlantes: Potencia y Batería */}
+                      {nuevoProd.categoria === "parlantes" && (
+                        <>
+                          <div>
+                            <label className="block font-black text-azul">Potencia</label>
+                            <input type="text" placeholder="Ej: 10W" value={potencia} onChange={(e) => setPotencia(e.target.value)} className="w-full border-3 border-azul p-2 outline-none focus:bg-white" />
+                          </div>
+                          <div>
+                            <label className="block font-black text-azul">Batería</label>
+                            <input type="text" placeholder="Ej: 6hs" value={bateria} onChange={(e) => setBateria(e.target.value)} className="w-full border-3 border-azul p-2 outline-none focus:bg-white" />
+                          </div>
+                        </>
+                      )}
+
+                      {/* Manos Libres: Estuche y Auric */}
+                      {nuevoProd.categoria === "manoslibres" && (
+                        <>
+                          <div>
+                            <label className="block font-black text-azul">Estuche</label>
+                            <input type="text" placeholder="Ej: Estuche de carga rígido" value={estuche} onChange={(e) => setEstuche(e.target.value)} className="w-full border-3 border-azul p-2 outline-none focus:bg-white" />
+                          </div>
+                          <div>
+                            <label className="block font-black text-azul">Auric (Auricular)</label>
+                            <input type="text" placeholder="Ej: In-ear ergonómico" value={auric} onChange={(e) => setAuric(e.target.value)} className="w-full border-3 border-azul p-2 outline-none focus:bg-white" />
+                          </div>
+                        </>
+                      )}
+
+                      {/* Smartwatchs: Solo Batería */}
+                      {nuevoProd.categoria === "smartwatchs" && (
+                        <div className="md:col-span-2">
+                          <label className="block font-black text-azul">Duración de Batería</label>
+                          <input type="text" placeholder="Ej: 7 días en uso normal" value={bateria} onChange={(e) => setBateria(e.target.value)} className="w-full border-3 border-azul p-2 outline-none focus:bg-white" />
+                        </div>
+                      )}
                     </div>
                     <motion.button whileTap={{ scale: 0.95 }} type="submit" disabled={subiendo} className={`w-full text-white comic-btn py-3 text-xl flex justify-center items-center gap-2 ${subiendo ? 'bg-gray-500' : 'bg-verde hover:bg-green-700'}`}>
                       {subiendo ? <><i className="fa-solid fa-spinner fa-spin"></i> Guardando...</> : <><i className="fa-solid fa-floppy-disk"></i> Guardar Producto</>}
