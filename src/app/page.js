@@ -21,7 +21,7 @@ export default function Home() {
   useEffect(() => {
     // Definimos la fecha límite exacta: 18 de octubre de este año a las 00:00:00
     const añoActual = new Date().getFullYear();
-    const fechaLimite = new Date(`${añoActual}-10-18T00:00:00`).getTime();
+    const fechaLimite = new Date(`${añoActual}-10-19T00:00:00`).getTime();
 
     const timer = setInterval(() => {
       const ahora = new Date().getTime();
