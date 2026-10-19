@@ -22,39 +22,31 @@ export default function Header() {
 
   return (
     <>
-      <header className="bg-azul border-b-4 border-turquesa sticky top-0 z-50 shadow-[0px_8px_0px_0px_#202B65] transition-all">
+      <header className="bg-[#FFFFFF] border-b-[3px] border-[#0D0D0D] sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-8">
           
           <Link href="/" className="flex items-center gap-3 group">
-            <motion.div whileHover={{ rotate: -15, scale: 1.1 }} transition={{ type: "spring", stiffness: 300 }}>
-               <i className="fa-solid fa-house text-2xl text-crema group-hover:text-turquesa transition-colors"></i>
-            </motion.div>
-            <span className="comic-font text-3xl tracking-widest text-crema group-hover:text-white transition-colors">ENZO HOUSE</span>
+            <i className="fa-solid fa-house text-2xl text-[#E63946] group-hover:scale-110 transition-transform"></i>
+            <span className="text-2xl md:text-3xl font-black tracking-widest text-[#0D0D0D] uppercase">ENZO HOUSE</span>
           </Link>
 
           <nav className="hidden md:flex items-center gap-8 ml-auto">
-            <Link href="/" className="relative font-black text-lg group">
-              <span className={`transition-colors ${pathname === '/' ? 'text-turquesa' : 'text-crema group-hover:text-white'}`}>Inicio</span>
-              {pathname === '/' && (
-                <motion.div layoutId="underline" className="absolute -bottom-2 left-0 w-full h-1 bg-turquesa" />
-              )}
+            <Link href="/" className="relative font-black uppercase tracking-widest text-sm group">
+              <span className={`transition-colors ${pathname === '/' ? 'text-[#E63946]' : 'text-[#0D0D0D] hover:text-[#E63946]'}`}>Inicio</span>
             </Link>
             
-            <Link href="/productos" className="relative font-black text-lg group">
-              <span className={`transition-colors ${pathname === '/productos' ? 'text-turquesa' : 'text-crema group-hover:text-white'}`}>Catálogo</span>
-              {pathname === '/productos' && (
-                <motion.div layoutId="underline" className="absolute -bottom-2 left-0 w-full h-1 bg-turquesa" />
-              )}
+            <Link href="/productos" className="relative font-black uppercase tracking-widest text-sm group">
+              <span className={`transition-colors ${pathname === '/productos' ? 'text-[#E63946]' : 'text-[#0D0D0D] hover:text-[#E63946]'}`}>Catálogo</span>
             </Link>
 
             <Link href="/carrito">
               <motion.div 
-                whileHover={{ scale: 1.05, y: -2 }} 
+                whileHover={{ scale: 1.05 }} 
                 whileTap={{ scale: 0.95 }}
-                className="bg-turquesa text-white comic-btn px-6 py-2 shadow-[4px_4px_0px_0px_#141b41] flex items-center gap-3 group-hover:bg-[#1CA8A8]"
+                className="tech-btn px-6 py-2 flex items-center gap-3"
               >
-                <i className="fa-solid fa-cart-shopping text-xl"></i>
-                <span className="text-lg">Mi Carrito</span>
+                <i className="fa-solid fa-cart-shopping"></i>
+                <span>CARRITO</span>
                 
                 <AnimatePresence>
                   {cantidadCarrito > 0 && (
@@ -63,7 +55,7 @@ export default function Header() {
                       initial={{ scale: 0 }}
                       animate={{ scale: 1 }}
                       exit={{ scale: 0 }}
-                      className="bg-coral text-white text-sm font-black px-2 py-0.5 border-2 border-azul animate-bounce-short"
+                      className="bg-[#E63946] text-[#FFFFFF] text-xs px-2 py-0.5 border-2 border-[#0D0D0D]"
                     >
                       {cantidadCarrito}
                     </motion.span>
@@ -75,42 +67,41 @@ export default function Header() {
         </div>
       </header>
 
-      <nav className="md:hidden fixed bottom-0 left-0 w-full bg-azul border-t-4 border-turquesa z-[100] flex justify-around items-center h-16 shadow-[0_-4px_10px_rgba(32,43,101,0.5)]">
+      {/* Menú Móvil Inferior con Íconos */}
+      <nav className="md:hidden fixed bottom-0 left-0 w-full bg-[#FFFFFF] border-t-[3px] border-[#0D0D0D] z-[100] flex justify-around items-center h-16 pb-safe">
         
         <Link href="/" className="flex flex-col items-center justify-center w-full h-full relative group">
-          <motion.div whileTap={{ scale: 0.8 }} className={`flex flex-col items-center transition-colors ${pathname === '/' ? 'text-turquesa' : 'text-crema group-hover:text-white'}`}>
-            <i className="fa-solid fa-home text-xl mb-1"></i>
-            <span className="text-[10px] font-black uppercase tracking-wider">Inicio</span>
+          <motion.div whileTap={{ scale: 0.8 }} className={`flex flex-col items-center font-black transition-colors ${pathname === '/' ? 'text-[#E63946]' : 'text-[#0D0D0D]'}`}>
+            <i className="fa-solid fa-house text-xl mb-1"></i>
+            <span className="text-[10px] uppercase tracking-widest">INICIO</span>
           </motion.div>
-          {pathname === '/' && <div className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-1 bg-turquesa"></div>}
         </Link>
         
-        <Link href="/productos" className="flex flex-col items-center justify-center w-full h-full relative group">
-          <motion.div whileTap={{ scale: 0.8 }} className={`flex flex-col items-center transition-colors ${pathname === '/productos' ? 'text-turquesa' : 'text-crema group-hover:text-white'}`}>
+        <Link href="/productos" className="flex flex-col items-center justify-center w-full h-full relative group border-l-[3px] border-r-[3px] border-[#0D0D0D]">
+          <motion.div whileTap={{ scale: 0.8 }} className={`flex flex-col items-center font-black transition-colors ${pathname === '/productos' ? 'text-[#E63946]' : 'text-[#0D0D0D]'}`}>
             <i className="fa-solid fa-box-open text-xl mb-1"></i>
-            <span className="text-[10px] font-black uppercase tracking-wider">Catálogo</span>
+            <span className="text-[10px] uppercase tracking-widest">CATÁLOGO</span>
           </motion.div>
-          {pathname === '/productos' && <div className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-1 bg-turquesa"></div>}
         </Link>
 
         <Link href="/carrito" className="flex flex-col items-center justify-center w-full h-full relative group">
-          <motion.div whileTap={{ scale: 0.8 }} className={`flex flex-col items-center transition-colors ${pathname === '/carrito' ? 'text-turquesa' : 'text-crema group-hover:text-white'}`}>
-            <i className="fa-solid fa-cart-shopping text-xl mb-1 relative">
+          <motion.div whileTap={{ scale: 0.8 }} className={`flex flex-col items-center font-black transition-colors ${pathname === '/carrito' ? 'text-[#E63946]' : 'text-[#0D0D0D]'}`}>
+            <div className="relative">
+              <i className="fa-solid fa-cart-shopping text-xl mb-1 block text-center"></i>
                <AnimatePresence>
                 {cantidadCarrito > 0 && (
                   <motion.span 
                     key={cantidadCarrito}
                     initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }}
-                    className="absolute -top-2 -right-3 bg-coral text-white text-[9px] font-black w-4 h-4 flex items-center justify-center rounded-full border border-azul"
+                    className="absolute -top-2 -right-3 bg-[#D4FF3F] text-[#0D0D0D] border-[2px] border-[#0D0D0D] text-[9px] font-black w-5 h-5 flex items-center justify-center rounded-full"
                   >
                     {cantidadCarrito}
                   </motion.span>
                 )}
               </AnimatePresence>
-            </i>
-            <span className="text-[10px] font-black uppercase tracking-wider mt-1">Carrito</span>
+            </div>
+            <span className="text-[10px] uppercase tracking-widest">CARRITO</span>
           </motion.div>
-          {pathname === '/carrito' && <div className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-1 bg-turquesa"></div>}
         </Link>
 
       </nav>
