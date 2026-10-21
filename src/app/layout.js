@@ -36,7 +36,7 @@ export default function RootLayout({ children }) {
                   <span className="text-2xl font-black tracking-widest uppercase">ENZO HOUSE</span>
                 </Link>
                 <p className="font-bold mb-6 max-w-sm">
-                  Tecnología en Mendoza. Audio, wearables e informática.
+                  Tecnología en Mendoza
                 </p>
                 <a href="https://instagram.com/tienda.enzohouse" target="_blank" rel="noopener noreferrer" className="tech-btn px-6 py-2 text-sm flex items-center gap-2">
                     <i className="fa-brands fa-instagram text-lg"></i> tienda.enzohouse
